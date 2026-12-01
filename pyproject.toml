@@ -1,0 +1,27 @@
+[project]
+name = "local-llm-course"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "accelerate>=1.16.0",
+    "jinja2>=3.1.6",
+    "streamlit>=1.67.0",
+    "torch>=2.14.1",
+    "transformers>=5.24.1",
+]
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+
+[project.scripts]
+local-llm-course = "local_llm_course:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
